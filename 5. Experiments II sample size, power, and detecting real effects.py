@@ -280,9 +280,9 @@ prop_compliers = 0.1
 # Generate outcome variable for control group
 y_control = np.random.normal(50, 10, n_control)
 
-# Generate outcome variable for non-compliers (same baseline as control)
-# Note: Non-compliers must have the same mean as control to satisfy the
-# exclusion restriction - assignment only affects Y through actual treatment.
+# Here we give non-redeemers the same baseline distribution as controls.
+# Exclusion means the offer affects spending only through redemption.
+# It doesn't require these groups to have the same mean.
 y_non_compliers = np.random.normal(50, 10, int(n_treatment * (1 - prop_compliers)))
 
 # Generate outcome variable for compliers (shifted significantly)

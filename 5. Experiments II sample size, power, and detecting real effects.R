@@ -810,9 +810,9 @@ prop_compliers <- 0.1
 # Generate outcome variable for control group
 y_control <- rnorm(n_control, mean = 50, sd = 10)
 
-# Generate outcome variable for non-compliers (same baseline as control)
-# Note: Non-compliers must have the same mean as control to satisfy the
-# exclusion restriction — assignment only affects Y through actual treatment.
+# Here we give non-redeemers the same baseline distribution as controls.
+# Exclusion means the offer affects spending only through redemption.
+# It doesn't require these groups to have the same mean.
 y_non_compliers <- rnorm(n_treatment * (1 - prop_compliers), mean = 50, sd = 10)
 
 # Generate outcome variable for compliers (shifted significantly)
@@ -1128,7 +1128,7 @@ p_trajectories <- ggplot(plot_trajectories, aes(x = sample_size, y = pvalue, gro
     ) +
     labs(
         title = "This is statistics: p-values wander even with no true effect",
-        subtitle = "Here are 3 simulated A/A tests out of the 1000 I run: \n 2 cross early (volatile small samples), 1 crosses late (any-stage risk)",
+        subtitle = paste0("Here are 3 simulated A/A tests out of the ", n_experiments, " I ran: \n 2 cross early (volatile small samples), 1 crosses late (any-stage risk)"),
         x = "Sample size per group",
         y = "P-value",
         caption = paste0("In full simulation: ", length(crossing_exps), " of ", n_experiments, " experiments crossed the threshold (", n_experiments - length(crossing_exps), " never crossed)\nTakeaway: Peeking can fool you at any stage — the cumulative risk grows with each look.")
